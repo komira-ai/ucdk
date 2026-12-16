@@ -1,5 +1,7 @@
 # ucdk release: permissions
 
+**Out of scope, kept as history.** Release machines are no longer part of ucdk's scope, which is cloud infrastructure (see the [README](../README.md)); they moved to the build rules and a separate runner. This document is kept as history until the release crates are removed, and it describes those crates and their design, not where ucdk is going.
+
 Status: design (Proposal). This page is the full text of section 6 of [release.md](release.md). It says how a release machine gets permission to stage and to commit a set in a channel, what it records about each grant, and what happens when a grant is refused, expired or already used. Section numbers below without a file name are those of release.md.
 
 ## 1. What needs a grant

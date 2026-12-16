@@ -1,5 +1,7 @@
 # ucdk release: `ledger show`
 
+**Release machines are out of scope; this page's subject stays.** Release machines are no longer part of ucdk's scope, which is cloud infrastructure (see the [README](../README.md)); they moved to the build rules and a separate runner. The `ledger show` verb this page specifies is not release code: it is in the crates ucdk keeps (`ucdk-api`, `ucdk-capi`, `ucdk-cli` and both SDKs) and stays. The page is kept, with its references to the release design, as history until the release crates are removed.
+
 Status: Decided here. This page is the full text of section 3.4 of [release.md](release.md), split out to keep that file under the project's size bound. Section numbers without a file name are those of release.md.
 
 ## 3.4 `ledger show`: the messages and what each golden sets

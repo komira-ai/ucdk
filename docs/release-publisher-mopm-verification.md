@@ -1,10 +1,13 @@
 # The mopm release Publisher: the facts, transport and errors, the rig, the scenarios and the changes asked of mopm
 
+**Out of scope, kept as history.** Release machines are no longer part of ucdk's scope, which is cloud infrastructure (see the [README](../README.md)); they moved to the build rules and a separate runner. This document is kept as history until the release crates are removed, and it describes those crates and their design, not where ucdk is going.
+
 Status: design, revision 6. This is the second half of [release-publisher-mopm.md](release-publisher-mopm.md),
 split out to keep both files under the project's size bound. It holds sections 3, 10, 11, 12 and 13: the mopm
 facts the design relies on, the transport and the error table, the rig, the scenario table and the changes
 asked of mopm. Section numbers are global, and sections 1, 2, 4 to 9 and 14 to 17 are in the first file.
-Nothing here is implemented yet.
+The transport and the error table of section 10 are implemented in `ucdk-release-mopm` (parts 1 to 4 of
+section 15); the emulator and the rig of section 11, and the scenario runs of section 12 against them, are not.
 
 ## 3. mopm facts the design relies on
 
@@ -402,8 +405,8 @@ No row is proven against real mopm until the manual run of PR 7 repeats it.
 
 ## 12. Scenario table
 
-The table is keyed to the kit as it is: 30 scenarios on `main` (part 4g, ucdk#45) and 46 on the open second
-part (part 4h, ucdk#47). The 39 rows below are named scenarios of the kit, numbered in the order of #47's list, and
+The table is keyed to the kit as it was when this was written, before its gates moved to one per capability:
+30 scenarios in part 4g (komira-ai/ucdk#45) and 46 with part 4h (komira-ai/ucdk#47), both merged since. The 39 rows below are named scenarios of the kit, numbered in the order of #47's list, and
 the seven scenarios after them complete the 46. The "Kit part" column says which part holds the scenario, and
 "Runs on mopm's shape" says whether the kit's gates run it on the one shape mopm declares
 (`{stages: true, private: false, group_addressed: true}`). It is read from the gates in `publisher.rs` and
@@ -480,8 +483,8 @@ The seven scenarios that complete the 46 (all in part 4g, merged):
 Counted from the 39 rows above: 25 met (including row 12, emulator only, and row 19, client side only), 5 more
 met on the group read's file listing (rows 2, 4, 5, 15, 27), 4 skipped by shape (rows 8, 11, 29, 39), 1 open
 (row 9, the abort) and 4 GAP (rows 16, 21, 22, 35, the stamp, which mopm has no field for). Of the 46 scenarios
-of the kit, the kit's gates run 10 on mopm's shape once #47 lands (rows 17 to 20 and 24 to 28, and the
-declarations check) and 1 of 30 on `main` today; the rest are skipped, and the rows above that say met for them
+of the kit, the kit's gates of that time ran 10 on mopm's shape with part 4h (rows 17 to 20 and 24 to 28, and
+the declarations check) and 1 of 30 with part 4g alone; the rest were skipped, and the rows above that say met for them
 say what the design does, not what the kit tests. "Met" is not a pass: no row is a pass against real mopm until
 the manual run, and a skip is reported by the kit and is not a pass.
 
