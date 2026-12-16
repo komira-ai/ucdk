@@ -1,5 +1,7 @@
 # ucdk release: build-system details
 
+**Out of scope, kept as history.** Release machines are no longer part of ucdk's scope, which is cloud infrastructure (see the [README](../README.md)); they moved to the build rules and a separate runner. This document is kept as history until the release crates are removed, and it describes those crates and their design, not where ucdk is going.
+
 Status: design (Decided where a section says so, otherwise Proposal). This page holds three things that [release.md](release.md) summarises and that need more room than that file has under the project's size bound: section 1.1 (what the build-system model changes in the earlier design, part by part), section 2.1 (the exact rule that matches a flag against the flags ucdk owns) and section 4.2.1 (the `OutputFiles` seam and the report files a test invocation writes). Section numbers below without a file name are those of release.md.
 
 ## 1.1 What the build-system model changes (Decided)

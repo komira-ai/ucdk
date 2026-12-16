@@ -1,5 +1,11 @@
 # ucdk architecture
 
+**Scope.** ucdk is cloud infrastructure: the declarative plan, apply and destroy of cloud resources. Release
+machines are no longer part of ucdk's scope; they moved to the build rules and a separate runner. This
+document describes the framework the cloud-infrastructure side is built on (`ucdk-core`, `ucdk-ledger`,
+`ucdk-api`, `ucdk-capi`, `ucdk-codegen`, `ucdk-cli` and the SDKs), which stays; the release crates are not
+in it. Their design documents, `release*.md`, are kept as history until those crates are removed.
+
 Status: design, and a description of what exists. **Exists** means the code is on `main`;
 **Proposal** means a decision to be made in review that has no code yet; **Historical** means a
 section describes code that was removed from the tree (the deployment side: the resource catalog,
@@ -10,7 +16,7 @@ crate so a reader can check it.
 
 ## 1. The model in one page
 
-This describes the deploy-side framework as it stands today. The direction of the project has since moved to build, test and release; see [release.md](release.md), which also lists which parts of the framework stay and which go.
+This describes the framework as it stands today. The deployment engine that will plan, apply and destroy cloud resources is not built yet, and the deployment code of earlier designs was removed (the Historical sections). For a time the project turned to build, test and release, and [release.md](release.md) is that design; it has since left ucdk's scope, and this framework is what ucdk keeps.
 
 - **One core**, written in Rust, built once as a shared library (`libucdk_capi.so` on Linux,
   `libucdk_capi.dylib` on macOS) with a small C ABI.
@@ -278,9 +284,10 @@ reachable from the ABI.
   physical id, dependencies and outputs), the lease lines by `leased.ucdk`, and the key of a
   record path by a golden text in `ucdk-core`. A change to them is a deliberate, separately
   reviewed change, because a ledger written earlier must still read.
-- **Symbols.** The library exports only `ucdk_*` symbols (a version script on Linux, an exports
-  list on macOS), and a test reads the built library's exported symbol table and compares it with
-  the header.
+- **Symbols (not done).** The rule is that the library exports only `ucdk_*` symbols (a version
+  script on Linux, an exports list on macOS), checked by a test that reads the built library's
+  exported symbol table against the header. Neither exists yet (3.6): `tests/header.rs` compares
+  the header with the Rust functions and does not read the built library.
 
 ## 6. How SDKs are generated (exists for Python and TypeScript: `ucdk-codegen`)
 

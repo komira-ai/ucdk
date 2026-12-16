@@ -1,5 +1,7 @@
 # Declared names on a Publisher
 
+**Out of scope, kept as history.** Release machines are no longer part of ucdk's scope, which is cloud infrastructure (see the [README](../README.md)); they moved to the build rules and a separate runner. This document is kept as history until the release crates are removed, and it describes those crates and their design, not where ucdk is going.
+
 A release declares the names of the artifacts it publishes, and a `Publisher` is told them with
 `Publisher::declare` before the release stages anything. The rule is the one kci's publish path
 applies (its approved-names list): a name that was not declared is never uploaded, even by a bug

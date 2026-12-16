@@ -1,10 +1,8 @@
 # The mopm release Publisher
 
-Status: design, revision 6. Nothing in this document is implemented yet. Where it says "the publisher does X"
-it describes what the crate will do when the PRs in section 15 land. The document is in two files to stay
-under the size bound: this one holds sections 1, 2, 4 to 9 and 14 to 17 (the design); sections 3, 10, 11, 12
-and 13 (the mopm facts, the transport and the error table, the rig, the scenario table and the changes asked of
-mopm) are in [release-publisher-mopm-verification.md](release-publisher-mopm-verification.md). Section numbers are global.
+**Out of scope, kept as history.** Release machines are no longer part of ucdk's scope, which is cloud infrastructure (see the [README](../README.md)); they moved to the build rules and a separate runner. This document is kept as history until the release crates are removed, and it describes those crates and their design, not where ucdk is going.
+
+Status: design, revision 6. Parts 1 to 4 of section 15 and PR 0's `abort` that takes the declared set are on `main` (`ucdk-release-mopm`'s `Registry` has `declare`, `stage`, `abort`, `observe`, `newest` and `list` against a `Transport`). Parts 5 to 7, the `Publisher` implementation and the HTTP adapter are not: where the document says "the publisher does X" of those, it describes what the design asked. The document is in two files to stay under the size bound: this one holds sections 1, 2, 4 to 9 and 14 to 17 (the design); sections 3, 10, 11, 12 and 13 (the mopm facts, the transport and the error table, the rig, the scenario table and the changes asked of mopm) are in [release-publisher-mopm-verification.md](release-publisher-mopm-verification.md). Section numbers are global.
 
 Revision 5 follows the maintainers' direction: publishing is the pattern every package manager has, stage,
 validate, publish, with abort, and the design, the seam and the engine express that shape first. A channel
@@ -84,10 +82,10 @@ Three things in this document are stated as limits of the evidence, not as facts
 - The in-process emulator (section 11) copies this document's reading of mopm. A scenario that passes on it
   is evidence about the publisher, not about mopm, until the manual run of PR 7 repeats it against a real
   deployment.
-- The first part of the publisher kit is merged (ucdk#45, kit part 4g, 30 scenarios) and the second is open
-  (ucdk#47, part 4h, 46). Section 12 keys every row to the part that holds it. The kit's gates run almost none of
-  the staging scenarios on a channel addressed by group, which is the one shape mopm has; a green kit run for
-  this crate means little until that changes (sections 12 and 17).
+- Both parts of the publisher kit are merged (komira-ai/ucdk#45, kit part 4g, and komira-ai/ucdk#47, part 4h).
+  Section 12 keys every row to the part that holds it. When this was written the kit's gates ran almost none of
+  the staging scenarios on a channel addressed by group, mopm's one shape; the scenario counts here are from then,
+  and the kit has since moved to a gate per capability (section 17).
 
 ## 2. Goals and non-goals
 
@@ -922,6 +920,9 @@ The maintainers' direction is that stage, validate, publish, with abort, is the 
 express first, and that a channel that cannot stage is the special case. This section says what that needs, by
 reading `crates/ucdk-release-seams/src/publisher.rs` and `grant.rs` on `main` and sections 4.3 to 5.3 of
 [release.md](release.md). Most of the shape is already there. One signature is not right for it.
+The seam and kit changes below have since landed (komira-ai/ucdk#48 made `abort` take the declared set, the
+`stages()` comment now reads as asked, and the kit gates each scenario on a capability in `publisher_gates.rs`);
+where they say "today" or "on `main`", they describe the tree before those changes.
 
 **The seam: one signature and one comment.**
 
